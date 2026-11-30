@@ -1,0 +1,2 @@
+C:/projects/nexora/build/.cxx/debug/1j3m5j3o/x86_64/CMakeFiles/edit_cache.dir
+C:/projects/nexora/build/.cxx/debug/1j3m5j3o/x86_64/CMakeFiles/rebuild_cache.dir

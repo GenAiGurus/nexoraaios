@@ -1,0 +1,25 @@
+{
+  "flutter":{
+    "platforms":{
+      "android":{
+        "default":{
+          "projectId":"nexora-45fb2",
+          "appId":"1:86353314413:android:c16138c82fc80feaf9b564",
+          "fileOutput":"android/app/google-services.json"
+        }
+      }
+    },
+    "dart":{
+      "lib/firebase_options.dart":{
+        "projectId":"nexora-45fb2",
+        "configurations":{
+          "android":"1:86353314413:android:c16138c82fc80feaf9b564",
+          "ios":"1:86353314413:ios:ddc1e44615cfc02ef9b564",
+          "macos":"1:86353314413:ios:ddc1e44615cfc02ef9b564",
+          "web":"1:86353314413:web:552ad580fb9682cbf9b564",
+          "windows":"1:86353314413:web:3baab895f20d1f02f9b564"
+        }
+      }
+    }
+  }
+}

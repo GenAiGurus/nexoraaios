@@ -1,0 +1,27 @@
+// Firestore security rules for NEXORA
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can only read/write their own data
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      // Conversations sub‑collection
+      match /conversations/{conversationId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+
+      // Chat history sub‑collection – separate CRUD checks
+      match /chat_history/{docId} {
+        // CREATE: must include correct userId in the new document
+        allow create: if request.auth != null && request.auth.uid == uid && request.resource.data.userId == uid;
+        // UPDATE: both existing and new userId must match uid
+        allow update: if request.auth != null && request.auth.uid == uid && resource.data.userId == uid && request.resource.data.userId == uid;
+        // DELETE: existing document must belong to uid
+        allow delete: if request.auth != null && request.auth.uid == uid && resource.data.userId == uid;
+        // READ: allowed for the owner
+        allow get, list: if request.auth != null && request.auth.uid == uid && resource.data.userId == uid;
+      }
+    }
+  }
+}
